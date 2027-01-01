@@ -1704,6 +1704,46 @@
     .project-note p { margin: 0 0 5px; }
     .project-note p:last-child { margin-bottom: 0; }
     @media (max-width: 700px) { .header .title, .header .subtitle { overflow-wrap: anywhere; } .project-note { font-size: 14px; } }
+
+    /* 年間の道筋：既存計画の読み取り用要約。保存データには触れない。 */
+    .annual-map { font-family: system-ui, "Hiragino Sans", "Yu Gothic", sans-serif; margin: 0 0 18px; padding: clamp(12px, 2.2vw, 24px); border: 1.5px solid #d3c6ad; border-radius: 14px; background: #fffdf7; color: #27364a; }
+    .annual-map h2 { font-size: clamp(20px, 3vw, 28px); line-height: 1.35; margin: 0 0 6px; letter-spacing: .02em; }
+    .annual-map p { font-size: 14px; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+    .map-kicker { color: #874326; display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; margin-bottom: 6px; }
+    .map-flow { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 20px; }
+    .map-flow li { position: relative; min-width: 0; border: 1px solid #d8c9b3; background: #f8eedc; border-radius: 10px; text-align: center; padding: 12px 7px; }
+    .map-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%); width: 19px; color: #874326; font-weight: 800; font-size: 20px; line-height: 1; }
+    .map-flow strong, .map-flow small { display: block; overflow-wrap: anywhere; }
+    .map-flow strong { font-size: 14px; }
+    .map-flow small { font-size: 12px; margin-top: 4px; line-height: 1.45; color: #49556a; }
+    .map-loop { border: 1px dashed #92744b; background: #fdf6e7; padding: 9px 12px; border-radius: 8px; text-align: center; color: #63491e; font-weight: 650; margin-bottom: 24px !important; }
+    .map-timeline { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 7px; align-items: stretch; margin: 12px 0; }
+    .map-phase { min-width: 0; padding: 12px; border: 1px solid #c9c7b8; border-top: 5px solid #9d4b31; border-radius: 10px; background: #fffaf1; }
+    .map-phase:nth-of-type(2) { border-top-color: #647e5e; background: #f0f5eb; }
+    .map-phase:nth-of-type(3) { border-top-color: #497789; background: #edf4f7; }
+    .map-phase:nth-of-type(4) { border-top-color: #86688a; background: #f5eff7; }
+    .map-period { font-weight: 750; font-size: 13px; color: #49556a; margin-bottom: 7px; display: block; }
+    .map-phase h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.4; }
+    .map-phase ul { font-size: 13px; line-height: 1.6; margin: 0; padding-left: 1.2em; }
+    .map-phase li { margin: 4px 0; overflow-wrap: anywhere; }
+    .map-result { border-top: 1px solid #c9c7b8; margin-top: 10px !important; padding-top: 8px; font-size: 12px !important; font-weight: 650; }
+    .map-link { display: flex; flex-direction: column; align-items: center; align-self: center; text-align: center; gap: 4px; max-width: 46px; color: #69522e; }
+    .map-link .map-arrow { font-weight: 800; font-size: 23px; line-height: 1; }
+    .map-link small { font-size: 10px; line-height: 1.4; font-weight: 700; }
+    .map-gate { background: #fff1d6; padding: 11px 13px; border-left: 4px solid #9d4b31; border-radius: 6px; margin: 14px 0 0 !important; }
+    .map-foot { font-size: 12px !important; color: #5b6271; margin-top: 10px !important; }
+    @media (max-width: 760px) {
+      .map-flow { grid-template-columns: 1fr; gap: 20px; }
+      .map-flow li { text-align: left; padding: 10px 14px; }
+      .map-flow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -20px; right: 50%; transform: translateX(50%); }
+      .map-timeline { grid-template-columns: minmax(0,1fr); gap: 8px; }
+      .map-link { flex-direction: row; max-width: none; margin: 0 auto; }
+      .map-link .map-arrow { transform: rotate(90deg); }
+      .map-link small { font-size: 12px; }
+      .map-phase h3 { font-size: 18px; }
+      .map-phase ul { font-size: 14px; }
+      .map-result { font-size: 13px !important; }
+    }
   </style>
 </head>
 
@@ -1749,6 +1789,53 @@
 
       <section class="view active" data-view="year">
       <div class="section-label">年間計画 / ANNUAL</div>
+      <section class="annual-map" aria-labelledby="annual-map-title">
+        <span class="map-kicker">2027年の全体像 ｜ 1月から12月へ</span>
+        <h2 id="annual-map-title">消失を継承へ。停滞を循環へ。</h2>
+        <p>一つの知的資産を、学び・収益・地域への還元につなげる年間実証計画（提案）。</p>
+        <ol class="map-flow" aria-label="知的資産が循環する流れ">
+          <li><strong>① 原典を守る</strong><small>一次資料・証言・来歴</small></li>
+          <li><strong>② 伝える</strong><small>日英の無料記事・書籍</small></li>
+          <li><strong>③ 学ぶ</strong><small>無料ゲーム・授業教材</small></li>
+          <li><strong>④ 体験する</strong><small>地域の人・仕事・食文化</small></li>
+          <li><strong>⑤ 継承する</strong><small>新しい記録と地域還元</small></li>
+        </ol>
+        <p class="map-loop">↺ ⑤の新しい記録を①の原典へ戻し、次の学びにつなぐ</p>
+        <h2>年間ロードマップ</h2>
+        <p>まず90日間で需要と仕事の削減を検証し、3月末に次の段階を決めます。</p>
+        <div class="map-timeline" role="group" aria-label="暦年の実行順">
+          <article class="map-phase">
+            <span class="map-period">STEP 01 ｜ 1〜3月</span>
+            <h3>整理・実証</h3>
+            <ul><li>一次資料・権利の棚卸し</li><li>教材の需要検証</li><li>書籍は準備・条件確認</li></ul>
+            <p class="map-result">節目：1/30需要評価・3/31経営判断</p>
+          </article>
+          <div class="map-link"><span class="map-arrow" aria-hidden="true">→</span><small>継続決裁後</small></div>
+          <article class="map-phase">
+            <span class="map-period">STEP 02 ｜ 4〜6月</span>
+            <h3>教材をつなぐ</h3>
+            <ul><li>既存ゲームの連携</li><li>食育・理科・歴史</li><li>6/23前後の平和教育</li></ul>
+            <p class="map-result">成果候補：横断授業での活用</p>
+          </article>
+          <div class="map-link"><span class="map-arrow" aria-hidden="true">→</span><small>活用・合意</small></div>
+          <article class="map-phase">
+            <span class="map-period">STEP 03 ｜ 7〜9月</span>
+            <h3>地域へ広げる</h3>
+            <ul><li>夏休みの探究</li><li>畜産・食品加工の体験</li><li>食と防災</li></ul>
+            <p class="map-result">成果候補：本人不在でも運営できる体験</p>
+          </article>
+          <div class="map-link"><span class="map-arrow" aria-hidden="true">→</span><small>成果を記録</small></div>
+          <article class="map-phase">
+            <span class="map-period">STEP 04 ｜ 10〜12月</span>
+            <h3>継承・評価</h3>
+            <ul><li>世界のウチナーンチュ</li><li>地域の経験知を保全</li><li>収支・教育効果・時間評価</li></ul>
+            <p class="map-result">節目：次年度の継続・縮小・休止判断</p>
+          </article>
+        </div>
+        <p class="map-gate"><strong>最優先：1月10日のオアシス正式納品。</strong> それまでは調査・設計のみ。4月以降は3月31日の継続判断と別途承認が前提です。</p>
+        <p class="map-foot">この図は2027年1月1日版の提案を図解した固定の参考表示です。以下の編集欄・半期・月・週の保存データや既存印刷レイアウトには影響しません。</p>
+      </section>
+
       <div class="card year-card">
         <div class="card-title">年度</div>
         <div class="card-content" contenteditable="true" data-key="year"></div>
