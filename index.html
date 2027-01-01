@@ -1402,10 +1402,10 @@
                 }
             }
 
-            // Dateオブジェクト生成（日本時間前提）
-            // 注意: new Date(y, m, d...) はローカル時間（ブラウザ設定）を使用
-            const start = new Date(year, month, day, startHour, startMin);
-            const end = new Date(year, month, day, endHour, endMin);
+            // 表の日時は常に日本時間（UTC+9）として扱う
+            // Date.UTCで端末のタイムゾーンに依存しない絶対時刻を生成
+            const start = new Date(Date.UTC(year, month, day, startHour - 9, startMin));
+            const end = new Date(Date.UTC(year, month, day, endHour - 9, endMin));
 
             return {
                 start: start,
